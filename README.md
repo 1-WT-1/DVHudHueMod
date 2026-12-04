@@ -1,5 +1,5 @@
 # DVHudHueMod
-Per-channel LCh HUD Recolor Mod for ΔV: Rings of Saturn 
+Per-channel HUD and OMS recolor mod for ΔV: Rings of Saturn.
 
 > [!WARNING]
 > Requires HevLib to function

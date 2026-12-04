@@ -1,0 +1,248 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://DVHudHueMod/visualizer/ChannelSettings.gd" type="Script" id=1]
+[ext_resource path="res://HevLib/ui/themes/hev_theme.tres" type="Theme" id=2]
+[ext_resource path="res://HevLib/ui/fonts/courier_new/font-courierbold.tres" type="DynamicFont" id=3]
+
+[node name="ChannelSettings" type="VBoxContainer"]
+margin_right = 1160.0
+margin_bottom = 152.0
+size_flags_horizontal = 3
+theme = ExtResource( 2 )
+custom_constants/separation = 6
+script = ExtResource( 1 )
+
+[node name="GlobalRow" type="HBoxContainer" parent="."]
+margin_right = 1160.0
+margin_bottom = 32.0
+custom_constants/separation = 10
+
+[node name="SpaceBox" type="HBoxContainer" parent="GlobalRow"]
+margin_right = 250.0
+margin_bottom = 32.0
+size_flags_horizontal = 3
+custom_constants/separation = 6
+
+[node name="Label" type="Label" parent="GlobalRow/SpaceBox"]
+margin_top = 5.0
+margin_right = 80.0
+margin_bottom = 27.0
+text = "DVHUDHUE_COLOR_SPACE_NAME"
+
+[node name="SpaceSelect" type="OptionButton" parent="GlobalRow/SpaceBox"]
+margin_left = 86.0
+margin_right = 250.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 90, 32 )
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 3 )
+
+[node name="HdrBox" type="HBoxContainer" parent="GlobalRow"]
+margin_left = 260.0
+margin_right = 510.0
+margin_bottom = 32.0
+size_flags_horizontal = 3
+custom_constants/separation = 6
+
+[node name="Label" type="Label" parent="GlobalRow/HdrBox"]
+margin_top = 5.0
+margin_right = 80.0
+margin_bottom = 27.0
+text = "DVHUDHUE_HDR_EXTRACTION_MODE_NAME"
+
+[node name="HdrSelect" type="OptionButton" parent="GlobalRow/HdrBox"]
+margin_left = 86.0
+margin_right = 250.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 90, 32 )
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 3 )
+
+[node name="ModeBox" type="HBoxContainer" parent="GlobalRow"]
+margin_left = 520.0
+margin_right = 770.0
+margin_bottom = 32.0
+size_flags_horizontal = 3
+custom_constants/separation = 6
+
+[node name="Label" type="Label" parent="GlobalRow/ModeBox"]
+margin_top = 5.0
+margin_right = 80.0
+margin_bottom = 27.0
+text = "DVHUDHUE_LIGHTNESS_MODE_NAME"
+
+[node name="ModeSelect" type="OptionButton" parent="GlobalRow/ModeBox"]
+margin_left = 86.0
+margin_right = 250.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 90, 32 )
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 3 )
+
+[node name="OverlapBox" type="HBoxContainer" parent="GlobalRow"]
+margin_left = 780.0
+margin_right = 1160.0
+margin_bottom = 32.0
+size_flags_horizontal = 3
+custom_constants/separation = 6
+
+[node name="Label" type="Label" parent="GlobalRow/OverlapBox"]
+margin_top = 5.0
+margin_right = 60.0
+margin_bottom = 27.0
+text = "DVHUDHUE_OVERLAP_NAME"
+
+[node name="OverlapSlider" type="HSlider" parent="GlobalRow/OverlapBox"]
+margin_left = 66.0
+margin_top = 8.0
+margin_right = 330.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 1.0
+
+[node name="OverlapVal" type="Label" parent="GlobalRow/OverlapBox"]
+margin_left = 336.0
+margin_top = 5.0
+margin_right = 380.0
+margin_bottom = 27.0
+rect_min_size = Vector2( 44, 0 )
+align = 2
+text = "0%"
+
+[node name="TabRow" type="HBoxContainer" parent="."]
+margin_top = 38.0
+margin_right = 1160.0
+margin_bottom = 66.0
+custom_constants/separation = 6
+
+[node name="TabsContainer" type="HBoxContainer" parent="TabRow"]
+margin_right = 1024.0
+margin_bottom = 28.0
+size_flags_horizontal = 3
+custom_constants/separation = 4
+
+[node name="ResetChannelBtn" type="Button" parent="TabRow"]
+margin_left = 1030.0
+margin_right = 1160.0
+margin_bottom = 28.0
+rect_min_size = Vector2( 130, 28 )
+custom_fonts/font = ExtResource( 3 )
+text = "Reset Channel"
+
+[node name="SlidersBox" type="GridContainer" parent="."]
+margin_top = 72.0
+margin_right = 1160.0
+margin_bottom = 152.0
+size_flags_horizontal = 3
+custom_constants/vseparation = 4
+custom_constants/hseparation = 8
+columns = 4
+
+[node name="LightnessLabel" type="Label" parent="SlidersBox"]
+margin_top = 1.0
+margin_right = 110.0
+margin_bottom = 23.0
+rect_min_size = Vector2( 110, 0 )
+text = "Lightness"
+
+[node name="LightnessSlider" type="HSlider" parent="SlidersBox"]
+margin_left = 118.0
+margin_top = 4.0
+margin_right = 994.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="LightnessVal" type="Label" parent="SlidersBox"]
+margin_left = 982.0
+margin_top = 1.0
+margin_right = 1070.0
+margin_bottom = 23.0
+rect_min_size = Vector2( 88, 0 )
+align = 2
+text = "1.00"
+
+[node name="LightnessResetBtn" type="Button" parent="SlidersBox"]
+margin_left = 1078.0
+margin_right = 1160.0
+margin_bottom = 24.0
+rect_min_size = Vector2( 82, 24 )
+custom_fonts/font = ExtResource( 3 )
+text = "Reset"
+
+[node name="ChromaLabel" type="Label" parent="SlidersBox"]
+margin_top = 29.0
+margin_right = 110.0
+margin_bottom = 51.0
+rect_min_size = Vector2( 110, 0 )
+text = "Chroma"
+
+[node name="ChromaSlider" type="HSlider" parent="SlidersBox"]
+margin_left = 118.0
+margin_top = 32.0
+margin_right = 994.0
+margin_bottom = 48.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="ChromaVal" type="Label" parent="SlidersBox"]
+margin_left = 982.0
+margin_top = 29.0
+margin_right = 1070.0
+margin_bottom = 51.0
+rect_min_size = Vector2( 88, 0 )
+align = 2
+text = "1.00"
+
+[node name="ChromaResetBtn" type="Button" parent="SlidersBox"]
+margin_left = 1078.0
+margin_top = 28.0
+margin_right = 1160.0
+margin_bottom = 52.0
+rect_min_size = Vector2( 82, 24 )
+custom_fonts/font = ExtResource( 3 )
+text = "Reset"
+
+[node name="HueLabel" type="Label" parent="SlidersBox"]
+margin_top = 57.0
+margin_right = 110.0
+margin_bottom = 79.0
+rect_min_size = Vector2( 110, 0 )
+text = "Hue Shift"
+
+[node name="HueSlider" type="HSlider" parent="SlidersBox"]
+margin_left = 118.0
+margin_top = 60.0
+margin_right = 994.0
+margin_bottom = 76.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = -180.0
+max_value = 180.0
+step = 1.0
+
+[node name="HueVal" type="Label" parent="SlidersBox"]
+margin_left = 982.0
+margin_top = 57.0
+margin_right = 1070.0
+margin_bottom = 79.0
+rect_min_size = Vector2( 88, 0 )
+align = 2
+text = "0°"
+
+[node name="HueResetBtn" type="Button" parent="SlidersBox"]
+margin_left = 1078.0
+margin_top = 56.0
+margin_right = 1160.0
+margin_bottom = 80.0
+rect_min_size = Vector2( 82, 24 )
+custom_fonts/font = ExtResource( 3 )
+text = "Reset"

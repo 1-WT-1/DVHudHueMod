@@ -1,9 +1,24 @@
+[2.0.0]
+1="* Reworked the settings menu with live previews and custom channel controls"
+1.1="* Displays a before-and-after palette tooltip while dragging sliders"
+2="* Moved color configurations out of HevLib's mod configuration file into a dedicated per-HUD config file"
+2.1="* Existing v1.2 settings are migrated automatically"
+3="* Added OMS recoloring"
+3.1="* Includes an Auto-Match option to follow the active HUD"
+4="* Added presets to save, load, and delete color themes"
+5="* Added per-HUD color role selectors for NDCI autopilot firing cones and mineral popup markers"
+5.1="* Lets each element stay vanilla or adopt a ship HUD palette role"
+6="* Added support for recoloring CERF HUD frame textures and gauges"
+7="* Added debug setting for dynamic color property discovery"
+8="* Optimized recoloring performance"
+
 [1.2.0]
 1="* Reduced memory usage of driver files"
 2="* Added blocking HevLib dependency check"
 3="* Optimized ConfigDriver access using typed HevLibPointers"
 4="* Fixed remote scanners not recoloring on Kitsune, CERF, and EIME HUDs"
 5="* Fixed equipment dots on cargo scanners not matching HUD color"
+
 
 [1.1.0]
 1="* Added HDR Extraction Mode setting (Unclamped / Clamped) for accurate hue calculation on glowing elements"

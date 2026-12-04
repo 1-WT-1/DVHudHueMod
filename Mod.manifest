@@ -9,8 +9,8 @@ credits=PoolStringArray( "kymurk - idea" )
 
 [version]
 
-version_major=1
-version_minor=2
+version_major=2
+version_minor=0
 version_bugfix=0
 
 [tags]
@@ -39,259 +39,28 @@ HEVLIB_DONATIONS={
 [configs]
 
 DVHUDHUE_OPTIONS={
-"b_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_B_CHROMA_DESC",
-"display_order_position": 20,
-"max": 2.0,
-"name": "DVHUDHUE_B_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"b_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_B_HUE_DESC",
-"display_order_position": 21,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_B_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"b_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_B_LIGHTNESS_DESC",
-"display_order_position": 19,
-"max": 2.0,
-"name": "DVHUDHUE_B_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"c_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_C_CHROMA_DESC",
-"display_order_position": 17,
-"max": 2.0,
-"name": "DVHUDHUE_C_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"c_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_C_HUE_DESC",
-"display_order_position": 18,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_C_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"c_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_C_LIGHTNESS_DESC",
-"display_order_position": 16,
-"max": 2.0,
-"name": "DVHUDHUE_C_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"color_space": {
-"default": "HSV",
-"description": "DVHUDHUE_COLOR_SPACE_DESC",
-"display_order_position": 0,
-"name": "DVHUDHUE_COLOR_SPACE_NAME",
-"options": [ "HSV", "HSL", "OKHSV", "OKHSL", "OKLCH" ],
-"store_method": "string",
-"type": "optionbutton"
-},
-"g_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_G_CHROMA_DESC",
-"display_order_position": 14,
-"max": 2.0,
-"name": "DVHUDHUE_G_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"g_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_G_HUE_DESC",
-"display_order_position": 15,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_G_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"g_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_G_LIGHTNESS_DESC",
-"display_order_position": 13,
-"max": 2.0,
-"name": "DVHUDHUE_G_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"hdr_extraction_mode": {
-"default": "Unclamped",
-"description": "DVHUDHUE_HDR_EXTRACTION_MODE_DESC",
-"display_order_position": 1,
-"name": "DVHUDHUE_HDR_EXTRACTION_MODE_NAME",
-"options": [ "Unclamped", "Clamped" ],
-"store_method": "string",
-"type": "optionbutton"
-},
-"lightness_mode": {
-"default": "HDR Multiplier",
-"description": "DVHUDHUE_LIGHTNESS_MODE_DESC",
-"display_order_position": 3,
-"name": "DVHUDHUE_LIGHTNESS_MODE_NAME",
-"options": [ "HDR Multiplier", "GIMP Clamp" ],
-"store_method": "string",
-"type": "optionbutton"
-},
-"m_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_M_CHROMA_DESC",
-"display_order_position": 23,
-"max": 2.0,
-"name": "DVHUDHUE_M_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"m_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_M_HUE_DESC",
-"display_order_position": 24,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_M_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"m_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_M_LIGHTNESS_DESC",
-"display_order_position": 22,
-"max": 2.0,
-"name": "DVHUDHUE_M_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"master_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_MASTER_CHROMA_DESC",
-"display_order_position": 5,
-"max": 2.0,
-"name": "DVHUDHUE_MASTER_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"master_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_MASTER_HUE_DESC",
-"display_order_position": 6,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_MASTER_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"master_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_MASTER_LIGHTNESS_DESC",
-"display_order_position": 4,
-"max": 2.0,
-"name": "DVHUDHUE_MASTER_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"overlap": {
-"default": 0.0,
-"description": "DVHUDHUE_OVERLAP_DESC",
-"display_order_position": 2,
-"max": 100.0,
-"name": "DVHUDHUE_OVERLAP_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"r_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_R_CHROMA_DESC",
-"display_order_position": 8,
-"max": 2.0,
-"name": "DVHUDHUE_R_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"r_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_R_HUE_DESC",
-"display_order_position": 9,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_R_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"r_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_R_LIGHTNESS_DESC",
-"display_order_position": 7,
-"max": 2.0,
-"name": "DVHUDHUE_R_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"y_chroma": {
-"default": 1.0,
-"description": "DVHUDHUE_Y_CHROMA_DESC",
-"display_order_position": 11,
-"max": 2.0,
-"name": "DVHUDHUE_Y_CHROMA_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
-},
-"y_hue": {
-"default": 0.0,
-"description": "DVHUDHUE_Y_HUE_DESC",
-"display_order_position": 12,
-"max": 180.0,
-"min": -180.0,
-"name": "DVHUDHUE_Y_HUE_NAME",
-"step": 1.0,
-"style": "slider",
-"type": "float"
-},
-"y_lightness": {
-"default": 1.0,
-"description": "DVHUDHUE_Y_LIGHTNESS_DESC",
-"display_order_position": 10,
-"max": 2.0,
-"name": "DVHUDHUE_Y_LIGHTNESS_NAME",
-"step": 0.05,
-"style": "slider",
-"type": "float"
+	"HUD_VISUAL": {
+	"display_order_position": 0,
+	"scene_path": "res://DVHudHueMod/visualizer/Visualizer.tscn",
+	"type": "display"
+}
+}
+
+DVHUDHUE_OMS_OPTIONS={
+	"OMS_VISUAL": {
+	"display_order_position": 0,
+	"scene_path": "res://DVHudHueMod/visualizer/OmsVisualizer.tscn",
+	"type": "display"
+}
+}
+
+DVHUDHUE_DEBUG={
+"debug_dynamic_properties": {
+	"default": false,
+	"description": "DVHUDHUE_DEBUG_DYNAMIC_PROPS_DESC",
+	"display_order_position": 0,
+	"name": "DVHUDHUE_DEBUG_DYNAMIC_PROPS_NAME",
+	"type": "bool"
 }
 }
 
@@ -300,6 +69,7 @@ DVHUDHUE_OPTIONS={
 manifest_version=2.2
 dependancy_mod_ids=[ {
 "blocking": true,
+"minimum_version": [ 1, 18, 11 ],
 "mod_id": "hev.LIBRARY"
 } ]
 manifest_url="https://raw.githubusercontent.com/1-WT-1/DVHudHueMod/main/Mod.manifest"

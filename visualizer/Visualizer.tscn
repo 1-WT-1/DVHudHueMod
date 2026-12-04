@@ -1,0 +1,332 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://enceladus/MarginViewportUpscale.gd" type="Script" id=1]
+[ext_resource path="res://DVHudHueMod/visualizer/Visualizer.gd" type="Script" id=2]
+[ext_resource path="res://lights/distant-proxy.png" type="Texture" id=3]
+[ext_resource path="res://WorldEnvironmentHDR.tscn" type="PackedScene" id=4]
+[ext_resource path="res://enceladus/Mist.tscn" type="PackedScene" id=5]
+[ext_resource path="res://sfx/Blueprint.tscn" type="PackedScene" id=6]
+[ext_resource path="res://enceladus/Vanisher.tscn" type="PackedScene" id=7]
+[ext_resource path="res://HevLib/ui/themes/hev_theme.tres" type="Theme" id=8]
+[ext_resource path="res://HevLib/ui/themes/styles/panel/panel_container_flat.tres" type="StyleBox" id=9]
+[ext_resource path="res://HevLib/ui/fonts/courier_new/font-courierbold.tres" type="DynamicFont" id=10]
+[ext_resource path="res://DVHudHueMod/visualizer/ChannelSettings.tscn" type="PackedScene" id=11]
+
+[sub_resource type="ViewportTexture" id=1]
+flags = 5
+viewport_path = NodePath("Layout/PreviewBox/MarginContainer/Viewport")
+
+[node name="Visualizer" type="MarginContainer"]
+margin_right = 1160.0
+margin_bottom = 740.0
+rect_min_size = Vector2( 1160, 740 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource( 8 )
+script = ExtResource( 2 )
+
+[node name="Layout" type="VBoxContainer" parent="."]
+margin_right = 1160.0
+margin_bottom = 740.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/separation = 6
+
+[node name="PreviewBox" type="MarginContainer" parent="Layout"]
+margin_right = 1160.0
+margin_bottom = 500.0
+rect_min_size = Vector2( 0, 500 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Layout/PreviewBox"]
+margin_right = 1160.0
+margin_bottom = 500.0
+rect_min_size = Vector2( 0, 500 )
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource( 1 )
+scale = 0.7
+
+[node name="Viewport" type="Viewport" parent="Layout/PreviewBox/MarginContainer"]
+size = Vector2( 1160, 500 )
+own_world = true
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 2
+gui_disable_input = true
+
+[node name="Light2D" type="Light2D" parent="Layout/PreviewBox/MarginContainer/Viewport"]
+visible = false
+texture = ExtResource( 3 )
+texture_scale = 12.0
+color = Color( 1, 0.952941, 0.705882, 1 )
+energy = 1.35
+range_height = 100.0
+range_layer_min = -5
+range_layer_max = 5
+
+[node name="Light2D2" type="Light2D" parent="Layout/PreviewBox/MarginContainer/Viewport"]
+visible = false
+position = Vector2( 2048, 2048 )
+enabled = false
+texture = ExtResource( 3 )
+texture_scale = 12.0
+color = Color( 0.34902, 0.662745, 0.996078, 1 )
+energy = 7.0
+range_height = 10.0
+range_layer_min = -5
+range_layer_max = 5
+
+[node name="Camera2D" type="Camera2D" parent="Layout/PreviewBox/MarginContainer/Viewport"]
+current = true
+
+[node name="WorldEnvironment" parent="Layout/PreviewBox/MarginContainer/Viewport" instance=ExtResource( 4 )]
+
+[node name="Mist" parent="Layout/PreviewBox/MarginContainer/Viewport" instance=ExtResource( 5 )]
+visible = false
+self_modulate = Color( 0.0313726, 0.0313726, 0.0313726, 0.12549 )
+position = Vector2( -768, 0 )
+normal_map = null
+
+[node name="Mist2" parent="Layout/PreviewBox/MarginContainer/Viewport" instance=ExtResource( 5 )]
+visible = false
+self_modulate = Color( 0.0313726, 0.0313726, 0.0313726, 0.12549 )
+position = Vector2( 768, 0 )
+normal_map = null
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Layout/PreviewBox/MarginContainer/Viewport"]
+layer = 5
+
+[node name="Blueprint" parent="Layout/PreviewBox/MarginContainer/Viewport/CanvasLayer" instance=ExtResource( 6 )]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = 0.0
+margin_bottom = 0.0
+rect_min_size = Vector2( 1440, 720 )
+
+[node name="Vanisher" parent="Layout/PreviewBox/MarginContainer/Viewport" instance=ExtResource( 7 )]
+
+[node name="MarginContainer2" type="MarginContainer" parent="Layout/PreviewBox"]
+margin_right = 1160.0
+margin_bottom = 460.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Layout/PreviewBox/MarginContainer2"]
+light_mask = 0
+margin_right = 1160.0
+margin_bottom = 460.0
+texture = SubResource( 1 )
+expand = true
+stretch_mode = 6
+flip_v = true
+
+[node name="ControlsPanel" type="PanelContainer" parent="Layout"]
+margin_top = 466.0
+margin_right = 1160.0
+margin_bottom = 700.0
+size_flags_horizontal = 3
+custom_styles/panel = ExtResource( 9 )
+
+[node name="MarginContainer" type="MarginContainer" parent="Layout/ControlsPanel"]
+margin_left = 5.0
+margin_top = 5.0
+margin_right = 1155.0
+margin_bottom = 229.0
+custom_constants/margin_right = 12
+custom_constants/margin_top = 8
+custom_constants/margin_left = 12
+custom_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Layout/ControlsPanel/MarginContainer"]
+margin_left = 12.0
+margin_top = 8.0
+margin_right = 1138.0
+margin_bottom = 216.0
+custom_constants/separation = 6
+
+[node name="Toolbar" type="VBoxContainer" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer"]
+margin_right = 1126.0
+margin_bottom = 70.0
+custom_constants/separation = 6
+
+[node name="MainRow" type="HBoxContainer" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar"]
+margin_right = 1126.0
+margin_bottom = 32.0
+custom_constants/separation = 10
+
+[node name="HudSelectLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_top = 5.0
+margin_right = 45.0
+margin_bottom = 27.0
+text = "DVHUDHUE_TOOLBAR_HUD"
+
+[node name="HudSelect" type="OptionButton" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 55.0
+margin_right = 275.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 220, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "SYSTEM_HUD_TNTRL"
+
+[node name="CopyToMenu" type="MenuButton" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 285.0
+margin_right = 415.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 130, 32 )
+focus_mode = 2
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_COPY_TO_BTN"
+flat = false
+
+[node name="Sep1" type="VSeparator" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 425.0
+margin_right = 429.0
+margin_bottom = 32.0
+
+[node name="FiringConesLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 439.0
+margin_top = 5.0
+margin_right = 539.0
+margin_bottom = 27.0
+text = "DVHUDHUE_FIRING_CONES_LABEL"
+
+[node name="FiringConesSelect" type="OptionButton" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 549.0
+margin_right = 709.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 160, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_ROLE_VANILLA"
+
+[node name="MineralMarkersLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 719.0
+margin_top = 5.0
+margin_right = 809.0
+margin_bottom = 27.0
+text = "DVHUDHUE_MINERAL_MARKERS_LABEL"
+
+[node name="MineralMarkersSelect" type="OptionButton" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/MainRow"]
+margin_left = 819.0
+margin_right = 979.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 160, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_ROLE_VANILLA"
+
+[node name="PresetRow" type="HBoxContainer" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar"]
+margin_top = 38.0
+margin_right = 1126.0
+margin_bottom = 70.0
+custom_constants/separation = 10
+
+[node name="PresetLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/PresetRow"]
+margin_top = 5.0
+margin_right = 65.0
+margin_bottom = 27.0
+text = "DVHUDHUE_PRESET_SELECT"
+
+[node name="PresetSelect" type="OptionButton" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/PresetRow"]
+margin_left = 75.0
+margin_right = 786.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 180, 32 )
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 10 )
+
+[node name="SaveToggleBtn" type="Button" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/PresetRow"]
+margin_left = 796.0
+margin_right = 891.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 95, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_SAVE_DRAWER_BTN"
+
+[node name="DeleteBtn" type="Button" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/PresetRow"]
+margin_left = 901.0
+margin_right = 991.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 90, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_DELETE_PRESET"
+
+[node name="FolderBtn" type="Button" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/PresetRow"]
+margin_left = 1001.0
+margin_right = 1126.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 125, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_OPEN_FOLDER_BTN"
+
+[node name="SaveRow" type="HBoxContainer" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar"]
+visible = false
+margin_top = 76.0
+margin_right = 1126.0
+margin_bottom = 108.0
+custom_constants/separation = 10
+
+[node name="SaveNameLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/SaveRow"]
+margin_top = 5.0
+margin_right = 60.0
+margin_bottom = 27.0
+text = "DVHUDHUE_SAVE_NAME_LABEL"
+
+[node name="NameInput" type="LineEdit" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/SaveRow"]
+margin_left = 70.0
+margin_right = 866.0
+margin_bottom = 32.0
+size_flags_horizontal = 3
+placeholder_text = "DVHUDHUE_SAVE_PRESET_NAME"
+
+[node name="ExtLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/SaveRow"]
+margin_left = 876.0
+margin_top = 5.0
+margin_right = 916.0
+margin_bottom = 27.0
+text = ".cfg"
+
+[node name="SaveConfirmBtn" type="Button" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/SaveRow"]
+margin_left = 926.0
+margin_right = 1021.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 95, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_SAVE_CONFIRM_BTN"
+
+[node name="SaveCancelBtn" type="Button" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/SaveRow"]
+margin_left = 1031.0
+margin_right = 1126.0
+margin_bottom = 32.0
+rect_min_size = Vector2( 95, 32 )
+custom_fonts/font = ExtResource( 10 )
+text = "DVHUDHUE_SAVE_CANCEL_BTN"
+
+[node name="StatusRow" type="HBoxContainer" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar"]
+margin_top = 76.0
+margin_right = 1126.0
+margin_bottom = 98.0
+custom_constants/separation = 10
+
+[node name="InfoLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/StatusRow"]
+modulate = Color( 0.75, 0.82, 0.88, 1 )
+margin_right = 1126.0
+margin_bottom = 22.0
+size_flags_horizontal = 3
+text = ""
+
+[node name="StatusLabel" type="Label" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer/Toolbar/StatusRow"]
+margin_left = 1126.0
+margin_right = 1126.0
+margin_bottom = 22.0
+align = 2
+
+[node name="HSeparator" type="HSeparator" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer"]
+margin_top = 104.0
+margin_right = 1126.0
+margin_bottom = 108.0
+
+[node name="ChannelSettings" parent="Layout/ControlsPanel/MarginContainer/VBoxContainer" instance=ExtResource( 11 )]
+margin_top = 114.0
+margin_right = 1126.0
+margin_bottom = 266.0

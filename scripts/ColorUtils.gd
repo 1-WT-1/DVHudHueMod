@@ -2,14 +2,41 @@ extends Reference
 
 const ANGLES_HSV: Array = [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]
 const ANGLES_OKLCH: Array = [29.3, 109.7, 142.5, 196.5, 264.1, 327.2]
-const CUSP_ANGLES_OKLCH: Array = [29.3, 109.7, 142.5, 196.5, 264.1, 327.2]
-const CUSP_VALUES_OKLCH: Array = [0.63, 0.96, 0.87, 0.80, 0.45, 0.70]
 const PREFIXES: Array = ["r", "y", "g", "c", "b", "m"]
 
 const TOE_K1: float = 0.206
 const TOE_K2: float = 0.03
 const TOE_K3: float = (1.0 + TOE_K1) / (1.0 + TOE_K2)
 const ONE_THIRD: float = 1.0 / 3.0
+const PANEL_LUT_H: int = 24
+const PANEL_LUT_S: int = 4
+const PANEL_LUT_V: int = 6
+const _PANEL_LUT_CACHE: Dictionary = {"hash": 0, "tex": null}
+
+static func get_panel_lut(shift_data: Dictionary) -> ImageTexture:
+	var h_key: int = int(shift_data.get("hash", 0))
+	var cached = _PANEL_LUT_CACHE.get("tex")
+	if _PANEL_LUT_CACHE.get("hash") == h_key and cached and is_instance_valid(cached):
+		return cached
+
+	var img := Image.new()
+	img.create(PANEL_LUT_S * PANEL_LUT_H, PANEL_LUT_V, false, Image.FORMAT_RGBAF)
+	img.lock()
+	for s_i in range(PANEL_LUT_S):
+		var s: float = float(s_i) / float(PANEL_LUT_S - 1)
+		for v_i in range(PANEL_LUT_V):
+			var v: float = float(v_i) / float(PANEL_LUT_V - 1)
+			for h_i in range(PANEL_LUT_H):
+				var h: float = float(h_i) / float(PANEL_LUT_H)
+				var c := Color.from_hsv(h, s, v, 1.0)
+				img.set_pixel(s_i * PANEL_LUT_H + h_i, v_i, recolor_color(c, shift_data))
+	img.unlock()
+
+	var tex := ImageTexture.new()
+	tex.create_from_image(img, 0)
+	_PANEL_LUT_CACHE["hash"] = h_key
+	_PANEL_LUT_CACHE["tex"] = tex
+	return tex
 
 static func oklch_to_rgb(L: float, C: float, h_deg: float) -> Vector3:
 	var h_rad: float = deg2rad(h_deg)
@@ -59,6 +86,9 @@ static func _angle_dist(a1: float, a2: float) -> float:
 static func _signed_angle_diff(from_angle: float, to_angle: float) -> float:
 	return wrapf(to_angle - from_angle + 180.0, 0.0, 360.0) - 180.0
 
+static func build_shift_data(opts: Dictionary) -> Dictionary:
+	return get_shift_data(opts)
+
 static func get_shift_data(opts: Dictionary) -> Dictionary:
 	var mode: String = opts.get("color_space", "HSV")
 	var angles: Array = ANGLES_OKLCH if mode.begins_with("OK") else ANGLES_HSV
@@ -90,25 +120,35 @@ static func get_shift_data(opts: Dictionary) -> Dictionary:
 	elif mode == "OKHSV": mode_int = 3
 	elif mode == "OKHSL": mode_int = 4
 
-	var is_identity: bool = (
+	var slider_identity: bool = (
 		opts.get("master_lightness", 1.0) == 1.0 and
 		opts.get("master_chroma", 1.0) == 1.0 and
 		opts.get("master_hue", 0.0) == 0.0
 	)
-	if is_identity:
+	if slider_identity:
 		for i in range(6):
 			var prefix: String = prefixes[i]
 			if opts.get(prefix + "_lightness", 1.0) != 1.0 or \
 			   opts.get(prefix + "_chroma", 1.0) != 1.0 or \
 			   opts.get(prefix + "_hue", 0.0) != 0.0:
-				is_identity = false
+				slider_identity = false
 				break
+
+	var oms_palette: Dictionary = opts.get("oms_palette", {}) if opts.get("oms_palette") is Dictionary else {}
+	var hud_layer_opts: Dictionary = opts.get("hud_layer_options", {}) if opts.get("hud_layer_options") is Dictionary else {}
+	var hud_shift_data: Dictionary = get_shift_data(hud_layer_opts) if not hud_layer_opts.empty() else {}
+	var hud_identity: bool = hud_shift_data.empty() or hud_shift_data.get("is_identity", true)
+	var is_identity: bool = slider_identity and oms_palette.empty() and hud_identity
 
 	return {
 		"mode": mode,
 		"hdr_extraction_mode": opts.get("hdr_extraction_mode", "Unclamped"),
 		"mode_int": mode_int,
 		"is_identity": is_identity,
+		"slider_identity": slider_identity,
+		"oms_palette": oms_palette,
+		"hud_shift_data": hud_shift_data,
+		"oms_palette_hud_id": str(opts.get("oms_palette_hud_id", "")),
 		"overlap": opts.get("overlap", 0.0) / 100.0,
 		"is_gimp_clamp": opts.get("lightness_mode", "HDR Multiplier") == "GIMP Clamp",
 		"master_l": opts.get("master_lightness", 1.0) - 1.0,
@@ -118,49 +158,77 @@ static func get_shift_data(opts: Dictionary) -> Dictionary:
 		"hash": opts.hash()
 	}
 
-static func _get_cusp_lightness(h_deg: float) -> float:
-	var h: float = wrapf(h_deg, 0.0, 360.0)
-	
-	for i in range(6):
-		var i_next: int = (i + 1) % 6
-		var a1: float = CUSP_ANGLES_OKLCH[i]
-		var a2: float = CUSP_ANGLES_OKLCH[i_next]
-		
-		if i == 5:
-			if h >= a1 or h < a2:
-				var dist: float = wrapf(a2 - a1, 0.0, 360.0)
-				var progress: float = wrapf(h - a1, 0.0, 360.0)
-				var t: float = progress / max(0.001, dist)
-				return lerp(CUSP_VALUES_OKLCH[i], CUSP_VALUES_OKLCH[i_next], t)
-		else:
-			if h >= a1 and h < a2:
-				var t: float = (h - a1) / (a2 - a1)
-				return lerp(CUSP_VALUES_OKLCH[i], CUSP_VALUES_OKLCH[i_next], t)
-				
-	return 0.75
 
-static func recolor_theme(theme: Theme, shift_data: Dictionary) -> void:
-	pass
+static func _scale_palette_color(target_c: Color, orig_c: Color, ref_v: float, ref_s: float = 0.833333) -> Color:
+	var v_ratio: float = orig_c.v / max(0.001, ref_v)
+	var target_v: float = target_c.v * v_ratio
+	if target_c.s < 0.02:
+		return Color(target_v, target_v, target_v, orig_c.a)
+	var s_ratio: float = 1.0 if orig_c.s < 0.05 else clamp(orig_c.s / max(0.001, ref_s), 0.5, 1.0)
+	var target_s: float = clamp(target_c.s * s_ratio, 0.0, 1.0)
+	return Color.from_hsv(target_c.h, target_s, target_v, orig_c.a)
 
-static func update_orig_color_if_needed(current_c: Color, orig_c: Color, last_c: Color) -> Color:
-	var r1 = int(current_c.r * 255.0)
-	var g1 = int(current_c.g * 255.0)
-	var b1 = int(current_c.b * 255.0)
-	var r2 = int(last_c.r * 255.0)
-	var g2 = int(last_c.g * 255.0)
-	var b2 = int(last_c.b * 255.0)
-	
-	if abs(r1 - r2) > 1 or abs(g1 - g2) > 1 or abs(b1 - b2) > 1:
-		return current_c
-	
-	if abs(current_c.a - last_c.a) > 0.01:
-		orig_c.a = current_c.a
+static func map_oms_color_to_palette(orig_c: Color, role: String, palette: Dictionary) -> Color:
+	if palette.empty() or orig_c.v < 0.001:
 		return orig_c
-		
+
+	if orig_c.s < 0.05:
+		if role == "border" and orig_c.v > 1.0 and palette.has("ui"):
+			return _scale_palette_color(palette["ui"], orig_c, 3.0, 0.833333)
+		return orig_c
+
+	if role == "cargo_wall":
+		if palette.has("cargo_wall"):
+			var cw: Color = palette["cargo_wall"]
+			return Color(cw.r, cw.g, cw.b, orig_c.a)
+		elif palette.has("ok"):
+			return _scale_palette_color(palette["ok"], orig_c, 3.0, 0.833333)
+	elif role == "ok" and palette.has("ok"):
+		return _scale_palette_color(palette["ok"], orig_c, 3.0, 0.833333)
+	elif role == "warn" and palette.has("warn"):
+		return _scale_palette_color(palette["warn"], orig_c, 3.0, 0.833333)
+	elif role == "err" and palette.has("err"):
+		return _scale_palette_color(palette["err"], orig_c, 3.0, 0.833333)
+	elif role == "albedo" and palette.has("ui"):
+		var ref_v: float = 1.0 if orig_c.v <= 1.01 else 3.0
+		return _scale_palette_color(palette["ui"], orig_c, ref_v, 0.5)
+	elif role == "ui" and palette.has("ui"):
+		var ref_v: float = 1.0 if orig_c.v <= 1.01 else 3.0
+		return _scale_palette_color(palette["ui"], orig_c, ref_v, 0.833333)
+	elif role == "border":
+		if orig_c.v > 1.0 and palette.has("ui"):
+			return _scale_palette_color(palette["ui"], orig_c, 3.0, 0.833333)
+		elif palette.has("border"):
+			return _scale_palette_color(palette["border"], orig_c, 0.4, 0.5)
+	elif role == "bg" and palette.has("bg"):
+		return _scale_palette_color(palette["bg"], orig_c, 0.2471, 1.0)
+
+	var h_deg: float = orig_c.h * 360.0
+	if h_deg >= 75.0 and h_deg <= 165.0 and palette.has("ui"):
+		return _scale_palette_color(palette["ui"], orig_c, 3.0, 0.833333)
+	elif h_deg >= 40.0 and h_deg < 75.0 and palette.has("warn"):
+		return _scale_palette_color(palette["warn"], orig_c, 3.0, 0.833333)
+	elif (h_deg < 40.0 or h_deg > 320.0) and palette.has("err"):
+		return _scale_palette_color(palette["err"], orig_c, 3.0, 0.833333)
+
 	return orig_c
 
-static func recolor_color(c: Color, shift_data: Dictionary) -> Color:
+static func recolor_oms_color(c: Color, shift_data: Dictionary, role: String = "ui") -> Color:
 	if shift_data.get("is_identity", false):
+		return c
+	var mapped_c: Color = c
+	var oms_palette: Dictionary = shift_data.get("oms_palette", {})
+	if not oms_palette.empty():
+		mapped_c = map_oms_color_to_palette(c, role, oms_palette)
+	var hud_shift: Dictionary = shift_data.get("hud_shift_data", {})
+	if not hud_shift.empty() and not hud_shift.get("is_identity", false):
+		mapped_c = recolor_color(mapped_c, hud_shift)
+	if shift_data.get("slider_identity", true):
+		return mapped_c
+	return recolor_color(mapped_c, shift_data)
+
+static func recolor_color(c: Color, shift_data: Dictionary) -> Color:
+	if shift_data.get("is_identity", false) or shift_data.get("slider_identity", false):
 		return c
 
 	var h_orig: float = 0.0
@@ -212,25 +280,26 @@ static func recolor_color(c: Color, shift_data: Dictionary) -> Color:
 	var total_c_mult: float = shift_data["master_c"]
 	var total_l_shift: float = shift_data["master_l"]
 
-	for ch in shift_data["channels"]:
-		var s_diff: float = _signed_angle_diff(ch[0], h_orig)
-		var diff: float = abs(s_diff)
-		var half_gap: float = ch[2] if s_diff >= 0.0 else ch[1]
+	if C_or_s >= 0.001:
+		for ch in shift_data["channels"]:
+			var s_diff: float = _signed_angle_diff(ch[0], h_orig)
+			var diff: float = abs(s_diff)
+			var half_gap: float = ch[2] if s_diff >= 0.0 else ch[1]
 
-		var tw: float = half_gap * overlap
-		var t_in: float = half_gap - tw
-		var t_out: float = half_gap + tw
+			var tw: float = half_gap * overlap
+			var t_in: float = half_gap - tw
+			var t_out: float = half_gap + tw
 
-		var weight: float = 0.0
-		if diff <= t_in:
-			weight = 1.0
-		elif diff < t_out and tw > 0.0:
-			weight = 1.0 - ((diff - t_in) / (2.0 * tw))
-			
-		if weight > 0.0:
-			total_h_shift += ch[5] * weight
-			total_c_mult += (ch[4] - 1.0) * weight
-			total_l_shift += (ch[3] - 1.0) * weight
+			var weight: float = 0.0
+			if diff <= t_in:
+				weight = 1.0
+			elif diff < t_out and tw > 0.0:
+				weight = 1.0 - ((diff - t_in) / (2.0 * tw))
+				
+			if weight > 0.0:
+				total_h_shift += ch[5] * weight
+				total_c_mult += (ch[4] - 1.0) * weight
+				total_l_shift += (ch[3] - 1.0) * weight
 			
 	total_c_mult = max(0.0, 1.0 + total_c_mult)
 	var h_new: float = wrapf(h_orig + total_h_shift, 0.0, 360.0)

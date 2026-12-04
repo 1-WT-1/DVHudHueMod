@@ -3,4 +3,4 @@
 ;MOD_ZIP_NAME|DVHudHueMod.zip
 
 [center][b]DVHudHueMod[/b][/center]
-Grants options to independently modify LCh (Lightness, Chroma, Hue) parameters of the RGB channels in HUD/UI.
+Recolor the  HUD and OMS displays across color channels, with per-HUD configuration and presets
